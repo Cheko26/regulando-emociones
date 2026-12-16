@@ -73,4 +73,5 @@ Producción corre en el servidor `z790`:
 - DNS: CNAME `regulandoemociones` → el túnel (con proxy de Cloudflare).
 
 Para actualizar: `npm run build:site`, copiar `site-dist/` a `~/apps/regulandoemociones/html` en el servidor
-(el contenedor lo toma al instante; si cambia `deploy/nginx.conf`, ejecutar `docker exec regulandoemociones nginx -s reload`).
+y reiniciar el contenedor con `docker restart regulandoemociones` (si se reemplaza la carpeta completa, el contenedor
+sigue viendo la anterior hasta reiniciarse; si solo cambia `deploy/nginx.conf`, basta `docker exec regulandoemociones nginx -s reload`).

@@ -18,6 +18,7 @@
     <meta property="og:image" content="/app/icons/icon-512.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/app/icons/favicon-48.png" />
     <link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/app/manifest.webmanifest" />
     <style>
       @font-face { font-family: 'Nunito'; font-weight: 400; font-display: swap; src: url('fonts/Nunito_400Regular.ttf') format('truetype'); }
       @font-face { font-family: 'Nunito'; font-weight: 600; font-display: swap; src: url('fonts/Nunito_600SemiBold.ttf') format('truetype'); }
@@ -149,11 +150,29 @@
       .steps ol { margin: 12px 0 0; padding-left: 20px; color: var(--muted); }
       .steps li { margin-bottom: 6px; }
       .final { text-align: center; padding-top: 24px; }
+      .desktop { margin-top: 20px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center; background: linear-gradient(140deg, #fffdf9, #f3e8da); }
+      .desktop h3 { font-size: 24px; }
+      .desktop .lead-sm { color: var(--muted); margin: 0 0 18px; }
+      .browsers { display: grid; gap: 12px; }
+      .browser { background: var(--surface); border: 1px solid rgba(232, 220, 205, 0.8); border-radius: 18px; padding: 14px 16px; }
+      .browser > b { display: block; margin-bottom: 2px; }
+      .browser span { color: var(--muted); font-size: 15px; }
+      .browser.current { border-color: var(--calm); box-shadow: 0 0 0 3px rgba(63, 122, 92, 0.12); }
+      .install-status { margin-top: 12px; font-size: 14px; color: var(--muted); min-height: 1.4em; }
+      .window { border-radius: 18px; background: var(--surface); box-shadow: 0 24px 50px rgba(59, 47, 40, 0.16); border: 1px solid var(--border); overflow: hidden; }
+      .window .titlebar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--sand); font-size: 13px; font-weight: 700; }
+      .window .titlebar i { width: 10px; height: 10px; border-radius: 50%; background: #e1c9b0; display: inline-block; }
+      .window .titlebar .logo { width: 20px; height: 20px; border-width: 2px; margin-left: 6px; }
+      .window .titlebar .logo i { width: 2.5px; height: 7px; background: var(--release); border-radius: 2px; }
+      .window .body { padding: 26px; display: grid; gap: 10px; }
+      .window .body .big { font-size: 22px; font-weight: 800; }
+      .window .body .pill { height: 12px; border-radius: 6px; background: var(--sand); }
+      .window .body .cta-pill { height: 40px; border-radius: 999px; background: var(--calm); margin-top: 8px; }
 
       footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; text-align: center; border-top: 1px solid var(--border); }
 
       @media (max-width: 900px) {
-        .hero .wrap, .try .wrap, .privacy, .adults, .steps { grid-template-columns: 1fr; }
+        .hero .wrap, .try .wrap, .privacy, .adults, .steps, .desktop { grid-template-columns: 1fr; }
         .grid { grid-template-columns: 1fr 1fr; }
         .phone { width: 260px; height: 520px; }
         header.hero { padding-top: 44px; }
@@ -193,7 +212,7 @@
           </p>
           <div class="cta">
             <a class="btn btn-primary" href="/app/">Empezar ahora</a>
-            <a class="btn btn-soft" href="#instalar">Instalarla en mi celular</a>
+            <a class="btn btn-soft" href="#instalar" id="hero-install">Instalarla en mi dispositivo</a>
           </div>
           <div class="trust">
             <span>Tus datos no salen de tu dispositivo</span>
@@ -326,7 +345,7 @@
         <div class="section-head">
           <div class="kicker">Instalar</div>
           <h2>Tenla siempre a un toque</h2>
-          <p class="muted">No necesitas tienda de apps. Se agrega a la pantalla de inicio como cualquier otra aplicación.</p>
+          <p class="muted">No necesitas tienda de apps. En el celular se agrega a la pantalla de inicio y en la computadora se instala como un programa más, con su propio ícono y ventana.</p>
         </div>
         <div class="steps">
           <div class="card">
@@ -348,6 +367,30 @@
             </ol>
           </div>
         </div>
+        <div class="card desktop" id="computadora">
+          <div>
+            <div class="icon tint-anchor">💻</div>
+            <h3>Computadora (Windows, Mac y Linux)</h3>
+            <p class="lead-sm">Se instala en segundos, queda en el menú Inicio, el Dock o el escritorio, y abre en su propia ventana, aun sin internet.</p>
+            <button class="btn btn-primary" id="desktop-install" type="button">Instalar en esta computadora</button>
+            <div class="install-status" id="install-status"></div>
+            <div class="browsers">
+              <div class="browser" data-browser="chrome"><b>Chrome o Edge</b><span>Usa el botón de arriba, o el ícono de instalar (⊕) al final de la barra de direcciones → <b>Instalar</b>.</span></div>
+              <div class="browser" data-browser="safari"><b>Safari en Mac</b><span>Abre la app y ve a <b>Archivo → Agregar al Dock</b> (macOS Sonoma o más reciente).</span></div>
+              <div class="browser" data-browser="firefox"><b>Firefox</b><span>Todavía no permite instalar apps web. Ábrela en Chrome o Edge para instalarla.</span></div>
+            </div>
+          </div>
+          <div class="window" aria-hidden="true">
+            <div class="titlebar"><i></i><i></i><i></i><span class="logo"><span><i></i><i></i></span></span>Regulando Emociones</div>
+            <div class="body">
+              <div class="muted" style="font-size:14px">Buenas tardes.</div>
+              <div class="big">Aquí estás a salvo.</div>
+              <div class="pill" style="width:80%"></div>
+              <div class="pill" style="width:55%"></div>
+              <div class="cta-pill"></div>
+            </div>
+          </div>
+        </div>
         <div class="final">
           <a class="btn btn-primary" href="/app/">Abrir Regulando Emociones</a>
         </div>
@@ -359,6 +402,55 @@
     </footer>
 
     <script>
+      (function () {
+        var ua = navigator.userAgent;
+        var isMobile = /android|iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var isFirefox = /firefox|fxios/i.test(ua);
+        var isSafari = /safari/i.test(ua) && !/chrome|chromium|crios|edg|android/i.test(ua);
+        var installed = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+        var heroBtn = document.getElementById('hero-install');
+        var btn = document.getElementById('desktop-install');
+        var status = document.getElementById('install-status');
+        var deferred = null;
+
+        heroBtn.textContent = isMobile ? 'Instalarla en mi celular' : 'Descargar para computadora';
+        if (!isMobile) heroBtn.setAttribute('href', '#computadora');
+
+        var current = isFirefox ? 'firefox' : isSafari ? 'safari' : 'chrome';
+        var card = document.querySelector('.browser[data-browser="' + current + '"]');
+        if (card && !isMobile) card.classList.add('current');
+
+        function show(text) { status.textContent = text; }
+
+        if (installed) show('Ya la tienes instalada en este dispositivo.');
+
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferred = e;
+          show('Listo para instalar.');
+        });
+        window.addEventListener('appinstalled', function () {
+          deferred = null;
+          show('¡Instalada! Búscala como “Regulando Emociones” en tus aplicaciones.');
+          btn.textContent = 'Abrir la app';
+        });
+
+        btn.addEventListener('click', function () {
+          if (deferred) {
+            deferred.prompt();
+            deferred.userChoice.then(function (choice) {
+              if (choice.outcome !== 'accepted') show('Sin problema: puedes instalarla cuando quieras.');
+              deferred = null;
+            });
+            return;
+          }
+          if (btn.textContent === 'Abrir la app' || installed) { location.href = '/app/'; return; }
+          if (isFirefox) show('Firefox no permite instalar apps web. Abre esta página en Chrome o Edge.');
+          else if (isSafari) show('En Safari: abre la app y elige Archivo → Agregar al Dock.');
+          else show('Usa el ícono de instalar (⊕) de la barra de direcciones, o el menú ⋮ → Transmitir, guardar y compartir → Instalar página como app.');
+        });
+      })();
+
       (function () {
         var ring = document.getElementById('ring');
         var phase = document.getElementById('phase');

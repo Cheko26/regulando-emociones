@@ -3,7 +3,7 @@
 //   /app/   → la PWA
 // Uso: node scripts/build-site.mjs
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,6 +21,13 @@ const app = spawnSync('node scripts/build-web.mjs', {
 if (app.status !== 0) process.exit(app.status ?? 1);
 
 copyFileSync(join(ROOT, 'site', 'index.html'), join(OUT, 'index.html'));
+
+// El alcance cubre todo el dominio para que la página de presentación también pueda instalar la app
+// (la app sigue abriendo en /app/).
+const manifestPath = join(OUT, 'app', 'manifest.webmanifest');
+const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+manifest.scope = '/';
+writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
 const fontsDir = join(OUT, 'fonts');
 mkdirSync(fontsDir, { recursive: true });
