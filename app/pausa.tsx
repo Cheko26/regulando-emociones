@@ -1,7 +1,8 @@
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '../src/logic/haptics';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { showNotice } from '../src/logic/dialogs';
 import { Breathing } from '../src/components/pausa/Breathing';
 import { Grounding } from '../src/components/pausa/Grounding';
 import { PostPauseCheck } from '../src/components/pausa/PostPauseCheck';
@@ -106,13 +107,13 @@ export default function PausaScreen() {
 
   const sendTimeout = async () => {
     if (!phone || !timeoutPhrase) {
-      Alert.alert('Falta el contacto', 'Agrega en Ajustes el WhatsApp de tu adulto de confianza.');
+      showNotice('Falta el contacto', 'Agrega en Ajustes el WhatsApp de tu adulto de confianza.');
       return;
     }
     try {
       await openWhatsApp(phone, timeoutPhrase);
     } catch {
-      Alert.alert('No se pudo abrir WhatsApp', 'Revisa que WhatsApp esté instalado e inténtalo de nuevo.');
+      showNotice('No se pudo abrir WhatsApp', 'Revisa que WhatsApp esté instalado e inténtalo de nuevo.');
     }
   };
 

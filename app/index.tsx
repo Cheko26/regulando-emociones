@@ -1,8 +1,10 @@
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '../src/logic/haptics';
 import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button, Card, Chip, ChipRow, Header, Screen, SectionLabel } from '../src/components/ui';
+import { askConfirm, showNotice } from '../src/logic/dialogs';
+import { InstallPrompt } from '../src/components/InstallPrompt';
 import { useAppShell } from '../src/context/AppShell';
 import { addCheckin, AppSettings, getSettings } from '../src/db/database';
 import {
@@ -80,10 +82,13 @@ export default function HomeScreen() {
 
   const sendPhrase = async (text: string) => {
     if (!settings?.dadPhone) {
-      Alert.alert('Falta el contacto', 'Agrega en Ajustes el WhatsApp de tu adulto de confianza.', [
-        { text: 'Ahora no', style: 'cancel' },
-        { text: 'Ir a Ajustes', onPress: () => router.push('/ajustes') },
-      ]);
+      askConfirm({
+        title: 'Falta el contacto',
+        message: 'Agrega en Ajustes el WhatsApp de tu adulto de confianza.',
+        confirmLabel: 'Ir a Ajustes',
+        cancelLabel: 'Ahora no',
+        onConfirm: () => router.push('/ajustes'),
+      });
       return;
     }
     try {
@@ -91,7 +96,7 @@ export default function HomeScreen() {
       await openWhatsApp(settings.dadPhone, text);
       setBridge(null);
     } catch {
-      Alert.alert('No se pudo abrir WhatsApp', 'Revisa que WhatsApp esté instalado e inténtalo de nuevo.');
+      showNotice('No se pudo abrir WhatsApp', 'Revisa que WhatsApp esté instalado e inténtalo de nuevo.');
     }
   };
 
@@ -122,6 +127,8 @@ export default function HomeScreen() {
           </Pressable>
         }
       />
+
+      <InstallPrompt />
 
       {/* Contador */}
       <Card accent={colors.calm} style={styles.counterCard}>

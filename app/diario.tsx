@@ -1,8 +1,9 @@
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '../src/logic/haptics';
 import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useRef, useState } from 'react';
-import { Alert, Animated, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button, Card, Header, Screen, SectionLabel } from '../src/components/ui';
+import { askConfirm } from '../src/logic/dialogs';
 import { addNote, deleteAllNotes, deleteNote, getNotes, NoteRow } from '../src/db/database';
 import { formatDateTime } from '../src/logic/format';
 import { colors, radius, spacing } from '../src/theme/colors';
@@ -58,33 +59,31 @@ export default function DiarioScreen() {
   };
 
   const removeOne = (note: NoteRow) => {
-    Alert.alert('Borrar nota', 'Esta nota se borrará para siempre.', [
-      { text: 'Cancelar', style: 'cancel' },
-      {
-        text: 'Borrar',
-        style: 'destructive',
-        onPress: async () => {
-          await deleteNote(note.id);
-          void Haptics.selectionAsync();
-          await load();
-        },
+    askConfirm({
+      title: 'Borrar nota',
+      message: 'Esta nota se borrará para siempre.',
+      confirmLabel: 'Borrar',
+      destructive: true,
+      onConfirm: async () => {
+        await deleteNote(note.id);
+        void Haptics.selectionAsync();
+        await load();
       },
-    ]);
+    });
   };
 
   const removeAll = () => {
-    Alert.alert('Borrar todo el historial', 'Todas tus notas se borrarán para siempre.', [
-      { text: 'Cancelar', style: 'cancel' },
-      {
-        text: 'Borrar todo',
-        style: 'destructive',
-        onPress: async () => {
-          await deleteAllNotes();
-          void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
-          await load();
-        },
+    askConfirm({
+      title: 'Borrar todo el historial',
+      message: 'Todas tus notas se borrarán para siempre.',
+      confirmLabel: 'Borrar todo',
+      destructive: true,
+      onConfirm: async () => {
+        await deleteAllNotes();
+        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+        await load();
       },
-    ]);
+    });
   };
 
   const hasText = body.trim().length > 0;

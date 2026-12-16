@@ -1,8 +1,9 @@
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '../src/logic/haptics';
 import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button, Card, Header, Screen, SectionLabel } from '../src/components/ui';
+import { askConfirm } from '../src/logic/dialogs';
 import {
   addKitItem,
   deleteKitItem,
@@ -49,18 +50,17 @@ export default function KitScreen() {
   };
 
   const remove = (item: KitItemRow) => {
-    Alert.alert('Quitar del kit', `¿Quitar "${item.label}"?`, [
-      { text: 'Cancelar', style: 'cancel' },
-      {
-        text: 'Quitar',
-        style: 'destructive',
-        onPress: async () => {
-          await deleteKitItem(item.id);
-          void Haptics.selectionAsync();
-          await load();
-        },
+    askConfirm({
+      title: 'Quitar del kit',
+      message: `¿Quitar "${item.label}"?`,
+      confirmLabel: 'Quitar',
+      destructive: true,
+      onConfirm: async () => {
+        await deleteKitItem(item.id);
+        void Haptics.selectionAsync();
+        await load();
       },
-    ]);
+    });
   };
 
   const resetAll = async () => {

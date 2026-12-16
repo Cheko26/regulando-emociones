@@ -1,8 +1,9 @@
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '../src/logic/haptics';
 import { useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { Button, Card, Chip, ChipRow, Header, Screen, SectionLabel } from '../src/components/ui';
+import { askConfirm, showNotice } from '../src/logic/dialogs';
 import {
   AgeGroup,
   AppSettings,
@@ -90,7 +91,7 @@ export default function AjustesScreen() {
   const savePhone = async () => {
     const digits = sanitizePhone(phone);
     if (digits && !isValidPhone(digits)) {
-      Alert.alert(
+      showNotice(
         'Número incompleto',
         'Escribe el número con código de país y sin "+". Ejemplo: 5215512345678 (México) o 34612345678 (España).',
       );
@@ -105,11 +106,11 @@ export default function AjustesScreen() {
   /* ── PIN ── */
   const confirmPin = async () => {
     if (!isValidPin(pinA)) {
-      Alert.alert('PIN inválido', 'El PIN debe tener exactamente 4 dígitos.');
+      showNotice('PIN inválido', 'El PIN debe tener exactamente 4 dígitos.');
       return;
     }
     if (pinA !== pinB) {
-      Alert.alert('No coinciden', 'Los dos PIN deben ser iguales.');
+      showNotice('No coinciden', 'Los dos PIN deben ser iguales.');
       return;
     }
     await savePin(pinA);
@@ -122,20 +123,19 @@ export default function AjustesScreen() {
   };
 
   const disablePin = () => {
-    Alert.alert('Quitar PIN', 'La app se abrirá sin pedir PIN.', [
-      { text: 'Cancelar', style: 'cancel' },
-      {
-        text: 'Quitar',
-        style: 'destructive',
-        onPress: async () => {
-          await clearPin();
-          await setSetting('pin_enabled', '0');
-          await setSetting('bio_enabled', '0');
-          patch({ pinEnabled: false, bioEnabled: false });
-          notify('PIN desactivado');
-        },
+    askConfirm({
+      title: 'Quitar PIN',
+      message: 'La app se abrirá sin pedir PIN.',
+      confirmLabel: 'Quitar',
+      destructive: true,
+      onConfirm: async () => {
+        await clearPin();
+        await setSetting('pin_enabled', '0');
+        await setSetting('bio_enabled', '0');
+        patch({ pinEnabled: false, bioEnabled: false });
+        notify('PIN desactivado');
       },
-    ]);
+    });
   };
 
   const toggleBio = async (value: boolean) => {
@@ -174,7 +174,7 @@ export default function AjustesScreen() {
       .map((l) => l.trim())
       .filter(Boolean);
     if (lines.length === 0) {
-      Alert.alert('Sin frases', 'Escribe al menos una frase (una por línea).');
+      showNotice('Sin frases', 'Escribe al menos una frase (una por línea).');
       return;
     }
     await setPhrases(key, lines);

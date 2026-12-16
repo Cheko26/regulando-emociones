@@ -27,6 +27,16 @@
         "android.permission.VIBRATE"
       ]
     },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "Regulando Emociones",
+      "shortName": "Regulando",
+      "lang": "es",
+      "description": "Un lugar para pausar antes de reaccionar. Funciona sin internet y tus datos se quedan en tu dispositivo.",
+      "themeColor": "#0F172A",
+      "backgroundColor": "#0F172A"
+    },
     "plugins": [
       "expo-router",
       "expo-sqlite",

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <title>%WEB_TITLE%</title>
+
+    <!-- PWA: __BASE__ lo reemplaza scripts/build-web.mjs con la ruta donde se publica. -->
+    <meta name="pwa-base" content="__BASE__" />
+    <link rel="manifest" href="__BASE__manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="48x48" href="__BASE__icons/favicon-48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="__BASE__icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Regulando" />
+    <meta name="color-scheme" content="dark" />
+
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        background-color: #0f172a;
+      }
+      body {
+        overflow: hidden;
+        margin: 0;
+        /* Evita el "jalar para recargar" mientras se dibuja en el lienzo. */
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>Necesitas activar JavaScript para usar Regulando Emociones.</noscript>
+    <div id="root"></div>
+    <script>
+      (function () {
+        var meta = document.querySelector('meta[name="pwa-base"]');
+        var base = meta ? meta.getAttribute('content') : '';
+        // En desarrollo (expo start) el marcador no se reemplaza: no se registra el service worker.
+        if (!base || base.indexOf('__BA' + 'SE__') !== -1) return;
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register(base + 'sw.js', { scope: base }).catch(function () {});
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
