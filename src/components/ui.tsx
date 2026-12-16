@@ -11,7 +11,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { colors, radius, spacing, withAlpha } from '../theme/colors';
+import { colors, fonts, radius, softShadow, spacing, withAlpha } from '../theme/colors';
 
 /* ───────────────────────── Screen ───────────────────────── */
 
@@ -86,7 +86,10 @@ export function Card({
   style?: StyleProp<ViewStyle>;
 }) {
   return (
-    <View style={[styles.card, accent ? { borderColor: withAlpha(accent, 0.45) } : null, style]}>{children}</View>
+    <View style={[styles.card, accent ? { borderColor: withAlpha(accent, 0.28), backgroundColor: colors.surface } : null, style]}>
+      {accent ? <View style={[styles.cardAccent, { backgroundColor: accent }]} /> : null}
+      {children}
+    </View>
   );
 }
 
@@ -127,7 +130,7 @@ export function Button({
   style?: StyleProp<ViewStyle>;
   accessibilityHint?: string;
 }) {
-  const textColor = variant === 'solid' ? colors.background : color;
+  const textColor = variant === 'solid' ? colors.onAccent : color;
   return (
     <Pressable
       accessibilityRole="button"
@@ -141,7 +144,8 @@ export function Button({
         size === 'sm' && styles.btnSm,
         size === 'lg' && styles.btnLg,
         variant === 'solid' && { backgroundColor: color },
-        variant === 'outline' && { borderWidth: 1.5, borderColor: color, backgroundColor: withAlpha(color, 0.08) },
+        variant === 'solid' && !disabled && softShadow,
+        variant === 'outline' && { borderWidth: 1.5, borderColor: withAlpha(color, 0.55), backgroundColor: withAlpha(color, 0.07) },
         pressed && styles.pressed,
         disabled && styles.disabled,
         style,
@@ -181,11 +185,11 @@ export function Chip({
       onPress={onPress}
       style={({ pressed }) => [
         styles.chip,
-        selected && { borderColor: color, backgroundColor: withAlpha(color, 0.18) },
+        selected && { borderColor: color, backgroundColor: withAlpha(color, 0.14) },
         pressed && styles.pressed,
       ]}
     >
-      <Text style={[styles.chipText, selected && { color: colors.text, fontWeight: '700' }]}>{label}</Text>
+      <Text style={[styles.chipText, selected && { color: colors.text, fontFamily: fonts.bold }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -200,35 +204,45 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
   fill: { flex: 1 },
   padded: { padding: spacing.md },
-  scrollContent: { padding: spacing.md, paddingBottom: spacing.xl * 2, gap: spacing.md },
+  scrollContent: { padding: spacing.lg - 4, paddingBottom: spacing.xl * 2, gap: spacing.md + 2, width: '100%', maxWidth: 560, alignSelf: 'center' },
 
   header: { gap: spacing.sm, marginBottom: spacing.xs },
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  back: { color: colors.textMuted, fontSize: 16, fontWeight: '600' },
-  title: { fontSize: 26, fontWeight: '800', letterSpacing: 0.2 },
-  subtitle: { color: colors.textMuted, fontSize: 15, marginTop: 2, lineHeight: 21 },
+  back: { color: colors.textMuted, fontSize: 16, fontFamily: fonts.semibold },
+  title: { fontSize: 28, lineHeight: 34, fontFamily: fonts.extrabold },
+  subtitle: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 15, marginTop: 2, lineHeight: 21 },
 
   card: {
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
+    borderColor: withAlpha(colors.border, 0.7),
+    padding: spacing.md + 4,
     gap: spacing.sm + 4,
+    ...softShadow,
   },
-  sectionLabel: { fontSize: 13, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' },
-  muted: { color: colors.textMuted, fontSize: 14, lineHeight: 20 },
+  cardAccent: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    bottom: 0,
+    width: 6,
+    borderTopLeftRadius: radius.lg,
+    borderBottomLeftRadius: radius.lg,
+  },
+  sectionLabel: { fontSize: 13, fontFamily: fonts.bold, letterSpacing: 0.8, textTransform: 'uppercase' },
+  muted: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 14, lineHeight: 20 },
 
   btn: {
-    minHeight: 48,
-    paddingHorizontal: spacing.md,
-    borderRadius: radius.md,
+    minHeight: 52,
+    paddingHorizontal: spacing.lg,
+    borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnSm: { minHeight: 38, paddingHorizontal: spacing.sm + 4, borderRadius: radius.sm },
-  btnLg: { minHeight: 64, borderRadius: radius.lg },
-  btnText: { fontSize: 16, fontWeight: '700', textAlign: 'center' },
+  btnSm: { minHeight: 40, paddingHorizontal: spacing.md, borderRadius: radius.pill },
+  btnLg: { minHeight: 64, borderRadius: radius.pill },
+  btnText: { fontSize: 16, fontFamily: fonts.bold, textAlign: 'center' },
   btnTextSm: { fontSize: 14 },
   btnTextLg: { fontSize: 19 },
   pressed: { opacity: 0.75, transform: [{ scale: 0.98 }] },
@@ -240,8 +254,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     borderWidth: 1.5,
     borderColor: colors.border,
-    backgroundColor: colors.background,
+    backgroundColor: colors.surface,
   },
-  chipText: { color: colors.textMuted, fontSize: 14, fontWeight: '600' },
+  chipText: { color: colors.textMuted, fontSize: 14, fontFamily: fonts.semibold },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
 });

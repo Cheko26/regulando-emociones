@@ -2,7 +2,7 @@ import * as Haptics from '../../logic/haptics';
 import React, { useRef, useState } from 'react';
 import { Animated, Easing, PanResponder, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { colors, radius, spacing } from '../../theme/colors';
+import { colors, fonts, radius, spacing } from '../../theme/colors';
 import { Button } from '../ui';
 
 const PALETTE: ReadonlyArray<{ color: string; name: string }> = [
@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
   paletteRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm + 4 },
   swatch: { width: 36, height: 36, borderRadius: 18, borderWidth: 3, borderColor: 'transparent' },
   swatchSelected: { borderColor: colors.text },
-  paletteHint: { color: colors.textMuted, fontSize: 13, marginLeft: 'auto' },
+  paletteHint: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 13, marginLeft: 'auto' },
   canvas: {
     flex: 1,
     minHeight: 260,
@@ -219,6 +219,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   emptyHint: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
-  emptyText: { color: colors.textMuted, fontSize: 16, textAlign: 'center', lineHeight: 23 },
+  emptyText: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 16, textAlign: 'center', lineHeight: 23 },
   actions: { flexDirection: 'row', gap: spacing.sm },
 });

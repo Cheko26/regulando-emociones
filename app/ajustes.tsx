@@ -24,7 +24,7 @@ import {
   savePin,
 } from '../src/logic/security';
 import { isValidPhone, sanitizePhone } from '../src/logic/whatsapp';
-import { colors, radius, spacing } from '../src/theme/colors';
+import { colors, fonts, radius, spacing } from '../src/theme/colors';
 
 const AGE_OPTIONS: ReadonlyArray<{ id: AgeGroup; label: string }> = [
   { id: '8-10', label: '8–10 años' },
@@ -405,24 +405,25 @@ export default function AjustesScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   row: { flexDirection: 'row', gap: spacing.sm },
-  help: { color: colors.textMuted, fontSize: 13, lineHeight: 19 },
+  help: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 13, lineHeight: 19 },
   input: {
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radius.md,
-    backgroundColor: colors.background,
+    backgroundColor: colors.sunken,
     color: colors.text,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm + 4,
+    fontFamily: fonts.regular,
     fontSize: 15,
   },
   multiline: { minHeight: 130, lineHeight: 21 },
   pinBox: { gap: spacing.sm },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.xs },
-  switchLabel: { color: colors.text, fontSize: 15, fontWeight: '600' },
+  switchLabel: { color: colors.text, fontSize: 15, fontFamily: fonts.semibold },
   reactionList: { gap: spacing.sm + 2 },
   reactionItem: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm + 4 },
-  reactionDesc: { flex: 1, color: colors.textMuted, fontSize: 13, lineHeight: 18 },
+  reactionDesc: { fontFamily: fonts.regular, flex: 1, color: colors.textMuted, fontSize: 13, lineHeight: 18 },
   flash: {
     backgroundColor: colors.surface,
     borderColor: colors.calm,
@@ -430,5 +431,5 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     padding: spacing.sm + 4,
   },
-  flashText: { color: colors.calm, fontWeight: '700', textAlign: 'center' },
+  flashText: { color: colors.calm, fontFamily: fonts.bold, textAlign: 'center' },
 });

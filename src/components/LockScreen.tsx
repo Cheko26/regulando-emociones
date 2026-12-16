@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { authenticateBiometric, verifyPin } from '../logic/security';
-import { colors, radius, spacing, withAlpha } from '../theme/colors';
+import { colors, fonts, radius, spacing, withAlpha } from '../theme/colors';
 
 const KEYS: ReadonlyArray<ReadonlyArray<string>> = [
   ['1', '2', '3'],
@@ -146,19 +146,19 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   top: { alignItems: 'center', marginTop: spacing.xl * 1.5, gap: spacing.sm },
-  title: { color: colors.text, fontSize: 26, fontWeight: '800' },
-  subtitle: { color: colors.textMuted, fontSize: 15 },
+  title: { color: colors.text, fontSize: 26, fontFamily: fonts.extrabold },
+  subtitle: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 15 },
   dots: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.lg },
   dot: { width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: colors.border },
   dotFilled: { backgroundColor: colors.calm, borderColor: colors.calm },
-  error: { color: colors.release, fontSize: 14, marginTop: spacing.sm, textAlign: 'center' },
+  error: { fontFamily: fonts.regular, color: colors.release, fontSize: 14, marginTop: spacing.sm, textAlign: 'center' },
 
   pad: { gap: spacing.md, alignSelf: 'center', width: '100%', maxWidth: 340 },
   padRow: { flexDirection: 'row', justifyContent: 'space-between' },
   key: { width: 84, height: 84, borderRadius: 42, alignItems: 'center', justifyContent: 'center' },
   keyVisible: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   keyPressed: { opacity: 0.7, transform: [{ scale: 0.96 }] },
-  keyText: { color: colors.text, fontSize: 28, fontWeight: '600' },
+  keyText: { color: colors.text, fontSize: 28, fontFamily: fonts.semibold },
   keyTextSmall: { fontSize: 12, textAlign: 'center', color: colors.anchor },
 
   bypass: {
@@ -171,5 +171,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: spacing.md,
   },
-  bypassText: { color: colors.release, fontSize: 16, fontWeight: '800', textAlign: 'center' },
+  bypassText: { color: colors.release, fontSize: 16, fontFamily: fonts.extrabold, textAlign: 'center' },
 });

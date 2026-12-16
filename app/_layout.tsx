@@ -1,3 +1,10 @@
+import {
+  Nunito_400Regular,
+  Nunito_600SemiBold,
+  Nunito_700Bold,
+  Nunito_800ExtraBold,
+  useFonts,
+} from '@expo-google-fonts/nunito';
 import { Stack, usePathname, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -8,7 +15,7 @@ import { LockScreen } from '../src/components/LockScreen';
 import { AppShellContext, AppShellValue } from '../src/context/AppShell';
 import { getDb, getSettings } from '../src/db/database';
 import { hasPin } from '../src/logic/security';
-import { colors, spacing } from '../src/theme/colors';
+import { colors, fonts, spacing } from '../src/theme/colors';
 
 /** Tiempo en segundo plano tras el cual se vuelve a pedir PIN. */
 const RELOCK_AFTER_MS = 30_000;
@@ -23,6 +30,13 @@ export default function RootLayout() {
   const [bioEnabled, setBioEnabled] = useState(false);
   const [discreet, setDiscreet] = useState(false);
   const backgroundedAt = useRef<number | null>(null);
+  // Si la fuente falla, la app sigue con la del sistema en lugar de quedarse cargando.
+  const [fontsLoaded, fontError] = useFonts({
+    Nunito_400Regular,
+    Nunito_600SemiBold,
+    Nunito_700Bold,
+    Nunito_800ExtraBold,
+  });
 
   /** Lee los ajustes actuales y bloquea solo si hay PIN activo y guardado. */
   const evaluateLock = useCallback(async () => {
@@ -89,7 +103,7 @@ export default function RootLayout() {
     );
   }
 
-  if (!ready) {
+  if (!ready || (!fontsLoaded && !fontError)) {
     return (
       <View style={styles.center}>
         <ActivityIndicator color={colors.calm} />
@@ -103,7 +117,7 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <AppShellContext.Provider value={shell}>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         <View style={styles.root}>
           <Stack
             screenOptions={{
@@ -146,6 +160,6 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     gap: spacing.sm,
   },
-  errorTitle: { color: colors.text, fontSize: 18, fontWeight: '700', textAlign: 'center' },
-  errorText: { color: colors.textMuted, fontSize: 14, textAlign: 'center' },
+  errorTitle: { color: colors.text, fontSize: 18, fontFamily: fonts.bold, textAlign: 'center' },
+  errorText: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 14, textAlign: 'center' },
 });

@@ -7,9 +7,9 @@ import { deflateSync } from 'node:zlib';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'icons');
 
-const BG = [0x0f, 0x17, 0x2a];
-const RING = [0x10, 0xb9, 0x81];
-const BARS = [0xf8, 0xfa, 0xfc];
+const BG = [0xf6, 0xe9, 0xda];
+const RING = [0x3f, 0x7a, 0x5c];
+const BARS = [0xb4, 0x53, 0x2f];
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
   let c = n;

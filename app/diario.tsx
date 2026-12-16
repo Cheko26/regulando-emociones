@@ -6,7 +6,7 @@ import { Button, Card, Header, Screen, SectionLabel } from '../src/components/ui
 import { askConfirm } from '../src/logic/dialogs';
 import { addNote, deleteAllNotes, deleteNote, getNotes, NoteRow } from '../src/db/database';
 import { formatDateTime } from '../src/logic/format';
-import { colors, radius, spacing } from '../src/theme/colors';
+import { colors, fonts, radius, spacing } from '../src/theme/colors';
 
 export default function DiarioScreen() {
   const router = useRouter();
@@ -162,18 +162,19 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radius.md,
-    backgroundColor: colors.background,
+    backgroundColor: colors.sunken,
     color: colors.text,
     padding: spacing.md,
+    fontFamily: fonts.regular,
     fontSize: 16,
     lineHeight: 23,
   },
-  message: { color: colors.journal, fontSize: 14 },
+  message: { fontFamily: fonts.regular, color: colors.journal, fontSize: 14 },
   historyHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: spacing.sm },
-  clearAll: { color: colors.release, fontSize: 13, fontWeight: '700' },
-  empty: { color: colors.textMuted, fontSize: 14 },
+  clearAll: { color: colors.release, fontSize: 13, fontFamily: fonts.bold },
+  empty: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 14 },
   noteHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  noteDate: { color: colors.journal, fontSize: 13, fontWeight: '700' },
-  noteDelete: { color: colors.textMuted, fontSize: 13, fontWeight: '600' },
-  noteBody: { color: colors.text, fontSize: 15, lineHeight: 22 },
+  noteDate: { color: colors.journal, fontSize: 13, fontFamily: fonts.bold },
+  noteDelete: { color: colors.textMuted, fontSize: 13, fontFamily: fonts.semibold },
+  noteBody: { fontFamily: fonts.regular, color: colors.text, fontSize: 15, lineHeight: 22 },
 });

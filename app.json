@@ -5,11 +5,11 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "regulandoemociones",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "backgroundColor": "#0F172A",
+    "backgroundColor": "#FAF5EE",
     "splash": {
-      "backgroundColor": "#0F172A",
+      "backgroundColor": "#FAF5EE",
       "resizeMode": "contain"
     },
     "ios": {
@@ -34,8 +34,8 @@
       "shortName": "Regulando",
       "lang": "es",
       "description": "Un lugar para pausar antes de reaccionar. Funciona sin internet y tus datos se quedan en tu dispositivo.",
-      "themeColor": "#0F172A",
-      "backgroundColor": "#0F172A"
+      "themeColor": "#FAF5EE",
+      "backgroundColor": "#FAF5EE"
     },
     "plugins": [
       "expo-router",

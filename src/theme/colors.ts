@@ -1,30 +1,45 @@
+import { Platform, ViewStyle } from 'react-native';
+
 /**
- * Paleta oscura calmante. Sin neón, sin estética infantil.
- * Cada acento tiene un significado fijo en toda la app.
+ * Paleta cálida y serena: crema, arena, salvia y terracota.
+ * Pensada para transmitir refugio y seguridad, sin estética infantil.
+ * Los acentos sólidos tienen contraste ≥ 4.5:1 con el texto claro de los botones.
  */
 export const colors = {
-  background: '#0F172A',
-  surface: '#1E293B',
-  border: '#334155',
-  text: '#F8FAFC',
-  textMuted: '#94A3B8',
+  /** Fondo general: crema cálido. */
+  background: '#FAF5EE',
+  /** Tarjetas: blanco cálido. */
+  surface: '#FFFDF9',
+  /** Campos de texto y zonas hundidas: arena. */
+  sunken: '#F4ECE2',
+  border: '#E8DCCD',
+  text: '#3B2F28',
+  textMuted: '#7A6A5E',
+  /** Texto sobre botones sólidos. */
+  onAccent: '#FFFDF9',
 
-  /** Calma: respiración, logros, confirmaciones. */
-  calm: '#10B981',
-  /** Anclaje: 5-4-3-2-1, Reconexión, información. */
-  anchor: '#38BDF8',
-  /** Descarga / alerta suave: lienzo, Tiempo Fuera, intensidad alta. */
-  release: '#F59E0B',
-  /** Diario: notas privadas. */
-  journal: '#818CF8',
+  /** Calma (salvia): respiración, logros, confirmaciones. */
+  calm: '#3F7A5C',
+  /** Anclaje (azul sereno): 5-4-3-2-1, Reconexión. */
+  anchor: '#3B7183',
+  /** Descarga / alerta suave (terracota): lienzo, Tiempo Fuera, intensidad alta. */
+  release: '#B4532F',
+  /** Diario (ciruela suave). */
+  journal: '#7D5E94',
+  /** Intensidad media (miel). */
+  honey: '#9A6A16',
 
-  overlay: 'rgba(15, 23, 42, 0.96)',
+  /** Tonos decorativos (fondos suaves, nunca para texto). */
+  glowPeach: '#F6D9BF',
+  glowSage: '#D6E6DA',
+
+  overlay: 'rgba(59, 47, 40, 0.35)',
 } as const;
 
 export const radius = {
-  sm: 10,
-  md: 16,
-  lg: 24,
+  sm: 12,
+  md: 18,
+  lg: 26,
   pill: 999,
 } as const;
 
@@ -36,10 +51,29 @@ export const spacing = {
   xl: 32,
 } as const;
 
+/** Nunito: redondeada y cercana. Se carga en app/_layout.tsx. */
+export const fonts = {
+  regular: 'Nunito_400Regular',
+  semibold: 'Nunito_600SemiBold',
+  bold: 'Nunito_700Bold',
+  extrabold: 'Nunito_800ExtraBold',
+} as const;
+
+/** Sombra cálida y difusa para tarjetas. */
+export const softShadow: ViewStyle =
+  Platform.OS === 'android'
+    ? { elevation: 2 }
+    : {
+        shadowColor: '#8A6A4F',
+        shadowOpacity: 0.12,
+        shadowRadius: 18,
+        shadowOffset: { width: 0, height: 6 },
+      };
+
 /** Color del termómetro emocional según la intensidad (1-10). */
 export function intensityColor(value: number): string {
   if (value <= 3) return colors.calm;
-  if (value <= 6) return colors.anchor;
+  if (value <= 6) return colors.honey;
   return colors.release;
 }
 

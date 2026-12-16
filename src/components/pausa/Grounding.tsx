@@ -1,7 +1,7 @@
 import * as Haptics from '../../logic/haptics';
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, radius, spacing, withAlpha } from '../../theme/colors';
+import { colors, fonts, radius, spacing, withAlpha } from '../../theme/colors';
 
 interface Step {
   count: number;
@@ -114,11 +114,11 @@ const styles = StyleSheet.create({
   },
   stepActive: { borderColor: colors.anchor, backgroundColor: withAlpha(colors.anchor, 0.18) },
   stepDone: { borderColor: colors.anchor, backgroundColor: colors.anchor },
-  stepPillText: { color: colors.textMuted, fontWeight: '700', fontSize: 16 },
+  stepPillText: { color: colors.textMuted, fontFamily: fonts.bold, fontSize: 16 },
 
   textBlock: { alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.sm },
-  big: { color: colors.text, fontSize: 26, fontWeight: '800', textAlign: 'center' },
-  hint: { color: colors.textMuted, fontSize: 15, textAlign: 'center', lineHeight: 21 },
+  big: { color: colors.text, fontSize: 26, fontFamily: fonts.extrabold, textAlign: 'center' },
+  hint: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 15, textAlign: 'center', lineHeight: 21 },
 
   pad: {
     flex: 1,
@@ -135,6 +135,6 @@ const styles = StyleSheet.create({
   dots: { flexDirection: 'row', gap: spacing.md },
   dot: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: colors.anchor },
   dotOn: { backgroundColor: colors.anchor },
-  padText: { color: colors.text, fontSize: 22, fontWeight: '700' },
-  padSub: { color: colors.textMuted, fontSize: 14 },
+  padText: { color: colors.text, fontSize: 22, fontFamily: fonts.bold },
+  padSub: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 14 },
 });

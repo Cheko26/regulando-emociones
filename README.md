@@ -58,3 +58,19 @@ scripts/                Compilación web e íconos
 
 Todos los datos viven en el dispositivo; nada se envía a ningún servidor.
 `query-string` está declarado a mano porque `expo-router` 4.0.x lo importa sin declararlo.
+
+## Sitio público: regulandoemociones.softdev.mx
+
+```bash
+npm run build:site      # site-dist/: presentación en / (site/index.html) y la app en /app/
+```
+
+Producción corre en el servidor `z790`:
+
+- Contenedor Docker `regulandoemociones` (`nginx:alpine`, `--restart unless-stopped`) en `127.0.0.1:13180`,
+  sirviendo `~/apps/regulandoemociones/html` con la configuración `deploy/nginx.conf`.
+- Cloudflare Tunnel `z790server`: regla `regulandoemociones.softdev.mx → http://127.0.0.1:13180`.
+- DNS: CNAME `regulandoemociones` → el túnel (con proxy de Cloudflare).
+
+Para actualizar: `npm run build:site`, copiar `site-dist/` a `~/apps/regulandoemociones/html` en el servidor
+(el contenedor lo toma al instante; si cambia `deploy/nginx.conf`, ejecutar `docker exec regulandoemociones nginx -s reload`).

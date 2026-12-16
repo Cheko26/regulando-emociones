@@ -12,7 +12,7 @@ import {
   setKitItemDone,
   uncheckAllKitItems,
 } from '../src/db/database';
-import { colors, radius, spacing, withAlpha } from '../src/theme/colors';
+import { colors, fonts, radius, spacing, withAlpha } from '../src/theme/colors';
 
 export default function KitScreen() {
   const router = useRouter();
@@ -145,8 +145,8 @@ export default function KitScreen() {
 
 const styles = StyleSheet.create({
   summary: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  reset: { color: colors.textMuted, fontSize: 13, fontWeight: '600' },
-  empty: { color: colors.textMuted, fontSize: 14, lineHeight: 20 },
+  reset: { color: colors.textMuted, fontSize: 13, fontFamily: fonts.semibold },
+  empty: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 14, lineHeight: 20 },
 
   item: {
     flexDirection: 'row',
@@ -168,20 +168,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   checkOn: { backgroundColor: colors.calm, borderColor: colors.calm },
-  checkMark: { color: colors.background, fontWeight: '900', fontSize: 15 },
-  itemText: { flex: 1, color: colors.text, fontSize: 15, lineHeight: 21 },
+  checkMark: { color: colors.onAccent, fontFamily: fonts.extrabold, fontSize: 15 },
+  itemText: { fontFamily: fonts.regular, flex: 1, color: colors.text, fontSize: 15, lineHeight: 21 },
   itemTextDone: { color: colors.textMuted },
   delete: { paddingHorizontal: spacing.md, paddingVertical: spacing.md },
-  deleteText: { color: colors.textMuted, fontSize: 16 },
+  deleteText: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 16 },
 
   input: {
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radius.md,
-    backgroundColor: colors.background,
+    backgroundColor: colors.sunken,
     color: colors.text,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm + 4,
+    fontFamily: fonts.regular,
     fontSize: 15,
   },
 });

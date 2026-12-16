@@ -1,7 +1,7 @@
 import * as Haptics from '../../logic/haptics';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, radius, spacing, withAlpha } from '../../theme/colors';
+import { colors, fonts, radius, spacing, withAlpha } from '../../theme/colors';
 import { Button } from '../ui';
 
 type BreathMode = 'rapido' | 'cuadrada';
@@ -211,7 +211,7 @@ export function Breathing({
         <View style={styles.circleText} pointerEvents="none">
           {status === 'idle' ? (
             <>
-              <Text style={styles.phaseLabel}>Cuando quieras</Text>
+              <Text style={[styles.phaseLabel, styles.idleLabel]}>Cuando quieras</Text>
               <Text style={styles.phaseHint}>{cfg.pattern}</Text>
             </>
           ) : status === 'done' ? (
@@ -263,9 +263,9 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   modeSelected: { borderColor: colors.calm, backgroundColor: withAlpha(colors.calm, 0.1) },
-  modeTitle: { color: colors.text, fontSize: 16, fontWeight: '700' },
-  modePattern: { color: colors.textMuted, fontSize: 14, fontWeight: '600' },
-  modeDesc: { color: colors.textMuted, fontSize: 12 },
+  modeTitle: { color: colors.text, fontSize: 16, fontFamily: fonts.bold },
+  modePattern: { color: colors.textMuted, fontSize: 14, fontFamily: fonts.semibold },
+  modeDesc: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 12 },
 
   circleArea: { flex: 1, minHeight: CIRCLE + 20, alignItems: 'center', justifyContent: 'center' },
   circle: {
@@ -278,9 +278,10 @@ const styles = StyleSheet.create({
     borderColor: colors.calm,
   },
   circleText: { alignItems: 'center' },
-  phaseLabel: { color: colors.text, fontSize: 26, fontWeight: '800' },
-  phaseCount: { color: colors.calm, fontSize: 44, fontWeight: '800', marginVertical: 2 },
-  phaseHint: { color: colors.textMuted, fontSize: 14 },
+  phaseLabel: { color: colors.text, fontSize: 26, fontFamily: fonts.extrabold },
+  idleLabel: { fontSize: 19 },
+  phaseCount: { color: colors.calm, fontSize: 44, fontFamily: fonts.extrabold, marginVertical: 2 },
+  phaseHint: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 14 },
 
   progressTrack: { height: 6, borderRadius: 3, backgroundColor: colors.border, overflow: 'hidden' },
   progressFill: { height: '100%', backgroundColor: colors.calm },

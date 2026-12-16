@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
-import { colors, radius, spacing, withAlpha } from '../theme/colors';
+import { colors, fonts, radius, spacing, withAlpha } from '../theme/colors';
 import { Button } from './ui';
 
 /** Evento no estándar de Chrome/Edge/Android que permite mostrar el diálogo de instalación. */
@@ -102,6 +102,6 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     gap: spacing.sm,
   },
-  title: { color: colors.text, fontSize: 16, fontWeight: '800' },
-  body: { color: colors.textMuted, fontSize: 14, lineHeight: 20 },
+  title: { color: colors.text, fontSize: 16, fontFamily: fonts.extrabold },
+  body: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 14, lineHeight: 20 },
 });

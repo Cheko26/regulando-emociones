@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Regulando Emociones · Un respiro antes de reaccionar</title>
+    <meta
+      name="description"
+      content="App gratuita para pausar, respirar y volver a la calma cuando una emoción se desborda. Funciona sin internet y todo se queda en tu dispositivo."
+    />
+    <meta name="theme-color" content="#FAF5EE" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Regulando Emociones · Un respiro antes de reaccionar" />
+    <meta
+      property="og:description"
+      content="Pausa, respira y vuelve a la calma. Gratis, sin cuentas y sin internet. Tus datos se quedan en tu dispositivo."
+    />
+    <meta property="og:image" content="/app/icons/icon-512.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/app/icons/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png" />
+    <style>
+      @font-face { font-family: 'Nunito'; font-weight: 400; font-display: swap; src: url('fonts/Nunito_400Regular.ttf') format('truetype'); }
+      @font-face { font-family: 'Nunito'; font-weight: 600; font-display: swap; src: url('fonts/Nunito_600SemiBold.ttf') format('truetype'); }
+      @font-face { font-family: 'Nunito'; font-weight: 700; font-display: swap; src: url('fonts/Nunito_700Bold.ttf') format('truetype'); }
+      @font-face { font-family: 'Nunito'; font-weight: 800; font-display: swap; src: url('fonts/Nunito_800ExtraBold.ttf') format('truetype'); }
+
+      :root {
+        --bg: #faf5ee;
+        --surface: #fffdf9;
+        --sand: #f4ece2;
+        --border: #e8dccd;
+        --text: #3b2f28;
+        --muted: #7a6a5e;
+        --calm: #3f7a5c;
+        --anchor: #3b7183;
+        --release: #b4532f;
+        --journal: #7d5e94;
+        --peach: #f6d9bf;
+        --sage: #d6e6da;
+        --shadow: 0 10px 30px rgba(138, 106, 79, 0.12);
+        --radius: 26px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+      /* ── Navegación ── */
+      nav { position: sticky; top: 0; z-index: 10; background: rgba(250, 245, 238, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(232, 220, 205, 0.6); }
+      nav .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 14px; }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; font-size: 17px; }
+      .logo { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--calm); display: grid; place-items: center; }
+      .logo span { display: flex; gap: 3px; }
+      .logo i { width: 4px; height: 12px; border-radius: 3px; background: var(--release); display: block; }
+
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 16px; text-decoration: none; border: 0; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+      .btn:hover { transform: translateY(-1px); }
+      .btn-primary { background: var(--calm); color: var(--surface); box-shadow: var(--shadow); }
+      .btn-soft { background: rgba(63, 122, 92, 0.08); color: var(--calm); border: 1.5px solid rgba(63, 122, 92, 0.4); }
+      nav .btn { min-height: 42px; padding: 0 18px; font-size: 15px; }
+
+      /* ── Hero ── */
+      header.hero { position: relative; overflow: hidden; padding: 72px 0 88px; }
+      .blob { position: absolute; border-radius: 50%; filter: blur(10px); z-index: -1; }
+      .blob.peach { width: 620px; height: 620px; right: -160px; top: -220px; background: radial-gradient(circle, var(--peach) 0%, rgba(246, 217, 191, 0) 70%); }
+      .blob.sage { width: 560px; height: 560px; left: -200px; bottom: -260px; background: radial-gradient(circle, var(--sage) 0%, rgba(214, 230, 218, 0) 70%); }
+      .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; color: var(--calm); background: rgba(63, 122, 92, 0.1); padding: 6px 14px; border-radius: 999px; }
+      h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.05; margin: 18px 0 18px; font-weight: 800; letter-spacing: -0.5px; }
+      h1 em { font-style: normal; color: var(--release); }
+      .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 34em; margin: 0 0 30px; }
+      .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+      .trust { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; color: var(--muted); font-size: 14px; font-weight: 600; }
+      .trust span::before { content: '✓'; color: var(--calm); font-weight: 800; margin-right: 6px; }
+
+      /* Teléfono de muestra */
+      .phone { justify-self: center; width: 290px; height: 590px; border-radius: 46px; background: var(--surface); border: 10px solid #3b2f28; box-shadow: 0 30px 60px rgba(59, 47, 40, 0.18); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 34px 22px; }
+      .phone::before { content: ''; position: absolute; top: 10px; width: 90px; height: 22px; border-radius: 14px; background: #3b2f28; }
+      .phone .tabs { display: flex; gap: 6px; width: 100%; margin-top: 18px; }
+      .phone .tabs b { flex: 1; font-size: 11px; text-align: center; padding: 7px 0; border-radius: 12px; background: var(--sand); color: var(--muted); }
+      .phone .tabs b.on { background: rgba(63, 122, 92, 0.14); color: var(--calm); outline: 1.5px solid var(--calm); }
+      .breath { flex: 1; display: grid; place-items: center; width: 100%; position: relative; }
+      .breath .circle { width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle, rgba(63, 122, 92, 0.22), rgba(63, 122, 92, 0.08)); border: 2.5px solid var(--calm); animation: breathe 9s ease-in-out infinite; }
+      .breath .label { position: absolute; text-align: center; }
+      .breath .label strong { display: block; font-size: 24px; font-weight: 800; }
+      .breath .label small { color: var(--muted); font-size: 13px; }
+      .breath .label strong::after { content: 'Inhala'; animation: words 9s steps(1) infinite; }
+      @keyframes breathe { 0% { transform: scale(0.55); } 33% { transform: scale(1); } 66% { transform: scale(1); } 100% { transform: scale(0.55); } }
+      @keyframes words { 0% { content: 'Inhala'; } 33% { content: 'Sostén'; } 66% { content: 'Exhala'; } }
+      .phone .bar { width: 100%; height: 6px; border-radius: 3px; background: var(--sand); overflow: hidden; }
+      .phone .bar i { display: block; height: 100%; width: 40%; background: var(--calm); animation: progress 27s linear infinite; }
+      @keyframes progress { from { width: 0; } to { width: 100%; } }
+
+      /* ── Secciones ── */
+      section { padding: 84px 0; }
+      .section-head { max-width: 640px; margin-bottom: 40px; }
+      h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.12; margin: 10px 0 14px; font-weight: 800; }
+      .kicker { font-weight: 800; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--release); }
+      .muted { color: var(--muted); font-size: 18px; margin: 0; }
+
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .card { background: var(--surface); border: 1px solid rgba(232, 220, 205, 0.7); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); position: relative; }
+      .card .icon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 24px; margin-bottom: 16px; }
+      .card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 800; }
+      .card p { margin: 0; color: var(--muted); }
+      .tint-calm { background: rgba(63, 122, 92, 0.12); }
+      .tint-anchor { background: rgba(59, 113, 131, 0.12); }
+      .tint-release { background: rgba(180, 83, 47, 0.12); }
+      .tint-journal { background: rgba(125, 94, 148, 0.12); }
+      .tint-honey { background: rgba(154, 106, 22, 0.12); }
+
+      /* Pruébalo */
+      .try { background: linear-gradient(160deg, #fffdf9, #f6ede2); }
+      .try .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+      .demo { justify-self: center; text-align: center; }
+      .demo .stage { width: 300px; height: 300px; display: grid; place-items: center; position: relative; margin: 0 auto 22px; }
+      .demo .ring { width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(63, 122, 92, 0.2), rgba(63, 122, 92, 0.06)); border: 3px solid var(--calm); transform: scale(0.55); transition: transform 3s ease-in-out; }
+      .demo .text { position: absolute; }
+      .demo .text strong { display: block; font-size: 30px; font-weight: 800; }
+      .demo .text span { color: var(--muted); }
+
+      /* Privacidad */
+      .privacy { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
+      .lock { background: var(--surface); border-radius: 32px; padding: 36px; box-shadow: var(--shadow); border: 1px solid rgba(232, 220, 205, 0.7); }
+      .lock ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+      .lock li { display: flex; gap: 14px; align-items: flex-start; }
+      .lock li b { display: block; }
+      .lock li span { color: var(--muted); font-size: 15px; }
+      .dot { flex: none; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: rgba(63, 122, 92, 0.12); color: var(--calm); font-weight: 800; }
+
+      /* Adultos */
+      .adults { background: var(--surface); border-radius: 36px; padding: 48px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; }
+      .adults ol { margin: 0; padding-left: 22px; display: grid; gap: 10px; color: var(--text); }
+      .help { background: rgba(180, 83, 47, 0.08); border: 1px solid rgba(180, 83, 47, 0.25); border-radius: 24px; padding: 26px; }
+      .help h3 { margin: 0 0 8px; color: var(--release); }
+      .help p { margin: 0 0 10px; }
+      .help a { font-weight: 800; color: var(--release); text-decoration: none; }
+
+      /* Instalar */
+      .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .steps ol { margin: 12px 0 0; padding-left: 20px; color: var(--muted); }
+      .steps li { margin-bottom: 6px; }
+      .final { text-align: center; padding-top: 24px; }
+
+      footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; text-align: center; border-top: 1px solid var(--border); }
+
+      @media (max-width: 900px) {
+        .hero .wrap, .try .wrap, .privacy, .adults, .steps { grid-template-columns: 1fr; }
+        .grid { grid-template-columns: 1fr 1fr; }
+        .phone { width: 260px; height: 520px; }
+        header.hero { padding-top: 44px; }
+        .adults { padding: 30px; }
+      }
+      @media (max-width: 600px) {
+        .grid { grid-template-columns: 1fr; }
+        section { padding: 60px 0; }
+        nav .btn { padding: 0 14px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap">
+        <a class="brand" href="#">
+          <span class="logo" aria-hidden="true"><span><i></i><i></i></span></span>
+          Regulando Emociones
+        </a>
+        <a class="btn btn-primary" href="/app/">Abrir la app</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="blob peach"></div>
+      <div class="blob sage"></div>
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">🌿 Gratis · Sin cuentas · Sin internet</span>
+          <h1>Un respiro <em>antes</em> de reaccionar.</h1>
+          <p class="lead">
+            Regulando Emociones acompaña a niñas, niños, adolescentes y adultos a pausar, respirar y volver a la calma
+            cuando el enojo, la tristeza o la ansiedad se desbordan. Paso a paso, sin juicios.
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary" href="/app/">Empezar ahora</a>
+            <a class="btn btn-soft" href="#instalar">Instalarla en mi celular</a>
+          </div>
+          <div class="trust">
+            <span>Tus datos no salen de tu dispositivo</span>
+            <span>Sin anuncios</span>
+            <span>Funciona sin conexión</span>
+          </div>
+        </div>
+        <div class="phone" aria-label="Vista previa de la app: ejercicio de respiración">
+          <div class="tabs"><b class="on">Respirar</b><b>5-4-3-2-1</b><b>Lienzo</b></div>
+          <div class="breath">
+            <div class="circle"></div>
+            <div class="label"><strong></strong><small>a tu ritmo</small></div>
+          </div>
+          <div class="bar"><i></i></div>
+        </div>
+      </div>
+    </header>
+
+    <section id="que-es">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">¿Qué hay dentro?</div>
+          <h2>Herramientas sencillas para los momentos difíciles</h2>
+          <p class="muted">
+            Basadas en técnicas de regulación emocional que funcionan con el cuerpo primero: respirar, aterrizar en el
+            presente y soltar la tensión.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="icon tint-calm">🌬️</div>
+            <h3>Pausa guiada</h3>
+            <p>Respiración rápida de 30 segundos para emergencias, o respiración cuadrada para bajar el ritmo con calma.</p>
+          </article>
+          <article class="card">
+            <div class="icon tint-anchor">🖐️</div>
+            <h3>Anclaje 5-4-3-2-1</h3>
+            <p>Volver al aquí y ahora con los sentidos. Solo se toca la pantalla: no hay que escribir ni pensar.</p>
+          </article>
+          <article class="card">
+            <div class="icon tint-release">🎨</div>
+            <h3>Lienzo de descarga</h3>
+            <p>Rayar, garabatear y después “destruir y soltar”. Una forma segura de sacar la energía del enojo.</p>
+          </article>
+          <article class="card">
+            <div class="icon tint-honey">🌡️</div>
+            <h3>Termómetro emocional</h3>
+            <p>¿Qué tan fuerte es y qué emoción es? La app sugiere qué hacer según la intensidad, la edad y la forma de reaccionar.</p>
+          </article>
+          <article class="card">
+            <div class="icon tint-anchor">💬</div>
+            <h3>Puente con un adulto</h3>
+            <p>Mensajes listos de “Tiempo fuera” y “Reconexión” para avisar por WhatsApp sin tener que encontrar las palabras.</p>
+          </article>
+          <article class="card">
+            <div class="icon tint-journal">📔</div>
+            <h3>Diario privado</h3>
+            <p>Escribir lo que pasó y guardarlo, o usar el “Modo Humo” para soltarlo sin que quede registrado en ningún lado.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="try" id="pruebalo">
+      <div class="wrap">
+        <div>
+          <div class="kicker">Pruébalo ahora</div>
+          <h2>Treinta segundos pueden cambiar una reacción</h2>
+          <p class="muted">
+            Inhala 3 segundos, sostén 3, exhala 3. Es la misma pausa rápida que trae la app para cuando no hay tiempo.
+            Toca el botón y sigue el círculo.
+          </p>
+        </div>
+        <div class="demo">
+          <div class="stage">
+            <div class="ring" id="ring"></div>
+            <div class="text"><strong id="phase">¿Listo?</strong><span id="count">30 segundos</span></div>
+          </div>
+          <button class="btn btn-primary" id="start" type="button">Respirar 30 segundos</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacidad">
+      <div class="wrap privacy">
+        <div class="lock">
+          <ul>
+            <li><div class="dot">✓</div><div><b>Nada sale del dispositivo</b><span>Sin servidores, sin cuentas, sin rastreo. Lo que escribes se queda contigo.</span></div></li>
+            <li><div class="dot">✓</div><div><b>PIN opcional</b><span>Protege el diario y los registros. La pausa de calma siempre se abre sin PIN.</span></div></li>
+            <li><div class="dot">✓</div><div><b>Modo Discreto</b><span>Con un toque la pantalla se convierte en una nota de estudio común.</span></div></li>
+            <li><div class="dot">✓</div><div><b>Sin culpa</b><span>Puedes salir de cualquier ejercicio cuando quieras. Cada pausa cuenta.</span></div></li>
+          </ul>
+        </div>
+        <div>
+          <div class="kicker">Un lugar seguro</div>
+          <h2>Tu privacidad no es un extra: es la base</h2>
+          <p class="muted">
+            Hablar de emociones requiere confianza. Por eso la app funciona por completo en tu celular, sin pedir datos
+            personales y sin necesidad de internet después de abrirla la primera vez.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="adultos">
+      <div class="wrap">
+        <div class="adults">
+          <div>
+            <div class="kicker">Para madres, padres y docentes</div>
+            <h2>Acompañar sin presionar</h2>
+            <ol>
+              <li>Instálenla juntos y elijan en Ajustes la edad y la forma en que suele reaccionar.</li>
+              <li>Guarden tu WhatsApp como contacto de confianza para recibir avisos de “Tiempo fuera”.</li>
+              <li>Cuando llegue un mensaje, da espacio. Cuando llegue la “Reconexión”, escucha primero.</li>
+              <li>Celebren las pausas logradas, no la perfección.</li>
+            </ol>
+          </div>
+          <aside class="help">
+            <h3>Si alguien está en peligro</h3>
+            <p>Esta app acompaña, pero no sustituye la ayuda profesional.</p>
+            <p>Emergencias: <a href="tel:911">911</a></p>
+            <p>Línea de la Vida (México, 24 h): <a href="tel:8009112000">800 911 2000</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="instalar">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Instalar</div>
+          <h2>Tenla siempre a un toque</h2>
+          <p class="muted">No necesitas tienda de apps. Se agrega a la pantalla de inicio como cualquier otra aplicación.</p>
+        </div>
+        <div class="steps">
+          <div class="card">
+            <div class="icon tint-calm">🤖</div>
+            <h3>Android</h3>
+            <ol>
+              <li>Abre <b>regulandoemociones.softdev.mx/app</b> en Chrome.</li>
+              <li>Toca <b>Instalar</b> en la tarjeta verde de inicio.</li>
+              <li>Si no aparece: menú ⋮ → <b>Agregar a pantalla principal</b>.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <div class="icon tint-release">🍎</div>
+            <h3>iPhone y iPad</h3>
+            <ol>
+              <li>Abre <b>regulandoemociones.softdev.mx/app</b> en Safari.</li>
+              <li>Toca <b>Compartir</b> (cuadro con flecha hacia arriba).</li>
+              <li>Elige <b>Agregar a pantalla de inicio</b>.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="final">
+          <a class="btn btn-primary" href="/app/">Abrir Regulando Emociones</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">Regulando Emociones · Gratis, sin anuncios y sin cuentas · Tus datos se quedan contigo.</div>
+    </footer>
+
+    <script>
+      (function () {
+        var ring = document.getElementById('ring');
+        var phase = document.getElementById('phase');
+        var count = document.getElementById('count');
+        var button = document.getElementById('start');
+        var phases = [
+          { word: 'Inhala', scale: 1 },
+          { word: 'Sostén', scale: 1 },
+          { word: 'Exhala', scale: 0.55 },
+        ];
+        var timer = null;
+
+        function stop(message) {
+          clearInterval(timer);
+          timer = null;
+          ring.style.transform = 'scale(0.55)';
+          phase.textContent = message;
+          count.textContent = 'Lo hiciste. Cada pausa cuenta.';
+          button.textContent = 'Otra vez';
+          button.disabled = false;
+        }
+
+        button.addEventListener('click', function () {
+          if (timer) return;
+          var elapsed = 0;
+          button.disabled = true;
+          button.textContent = 'Respirando…';
+          function tick() {
+            var p = phases[Math.floor(elapsed / 3) % 3];
+            phase.textContent = p.word;
+            ring.style.transform = 'scale(' + p.scale + ')';
+            count.textContent = 30 - elapsed + ' s';
+            if (navigator.vibrate && elapsed % 3 === 0) navigator.vibrate(15);
+            elapsed += 1;
+            if (elapsed > 30) stop('Bien hecho');
+          }
+          tick();
+          timer = setInterval(tick, 1000);
+        });
+      })();
+    </script>
+  </body>
+</html>

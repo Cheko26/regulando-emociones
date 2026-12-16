@@ -2,9 +2,10 @@ import * as Haptics from '../src/logic/haptics';
 import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { Button, Card, Chip, ChipRow, Header, Screen, SectionLabel } from '../src/components/ui';
+import { Button, Card, Chip, ChipRow, Screen, SectionLabel } from '../src/components/ui';
 import { askConfirm, showNotice } from '../src/logic/dialogs';
 import { InstallPrompt } from '../src/components/InstallPrompt';
+import { WelcomeHero } from '../src/components/WelcomeHero';
 import { useAppShell } from '../src/context/AppShell';
 import { addCheckin, AppSettings, getSettings } from '../src/db/database';
 import {
@@ -15,7 +16,7 @@ import {
   RecommendationAction,
 } from '../src/logic/recommendations';
 import { openWhatsApp } from '../src/logic/whatsapp';
-import { colors, intensityColor, radius, spacing, withAlpha } from '../src/theme/colors';
+import { colors, fonts, intensityColor, radius, spacing, withAlpha } from '../src/theme/colors';
 
 type Bridge = 'timeout' | 'reconnect';
 
@@ -111,22 +112,7 @@ export default function HomeScreen() {
 
   return (
     <Screen>
-      <Header
-        title="Regulando Emociones"
-        subtitle="Un lugar para pausar antes de reaccionar."
-        right={
-          <Pressable
-            onPress={discreet}
-            accessibilityRole="button"
-            accessibilityLabel="Modo Discreto"
-            accessibilityHint="Cubre la pantalla con una nota de estudio"
-            hitSlop={8}
-            style={({ pressed }) => [styles.discreetBtn, pressed && { opacity: 0.7 }]}
-          >
-            <Text style={styles.discreetText}>Modo Discreto</Text>
-          </Pressable>
-        }
-      />
+      <WelcomeHero onDiscreet={discreet} />
 
       <InstallPrompt />
 
@@ -150,7 +136,7 @@ export default function HomeScreen() {
         }}
       />
       <Button
-        label="⚡ Atajo: respirar 30 segundos"
+        label="Atajo: respirar 30 segundos"
         variant="outline"
         color={colors.calm}
         onPress={() => {
@@ -184,7 +170,7 @@ export default function HomeScreen() {
                   selected && { backgroundColor: c, borderColor: c },
                 ]}
               >
-                <Text style={[styles.thermoText, selected && { color: colors.background }]}>{n}</Text>
+                <Text style={[styles.thermoText, selected && { color: colors.onAccent }]}>{n}</Text>
               </Pressable>
             );
           })}
@@ -335,7 +321,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   row: { flexDirection: 'row', gap: spacing.sm },
-  muted: { color: colors.textMuted, fontSize: 14, lineHeight: 20 },
+  muted: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 14, lineHeight: 20 },
 
   discreetBtn: {
     paddingHorizontal: spacing.sm + 4,
@@ -345,14 +331,14 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.surface,
   },
-  discreetText: { color: colors.textMuted, fontSize: 13, fontWeight: '700' },
+  discreetText: { color: colors.textMuted, fontSize: 13, fontFamily: fonts.bold },
 
   counterCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  counterNumber: { color: colors.calm, fontSize: 44, fontWeight: '800', minWidth: 56, textAlign: 'center' },
-  counterLabel: { color: colors.text, fontSize: 18, fontWeight: '700' },
-  counterSub: { color: colors.textMuted, fontSize: 13, marginTop: 2, lineHeight: 18 },
+  counterNumber: { color: colors.calm, fontSize: 44, fontFamily: fonts.extrabold, minWidth: 56, textAlign: 'center' },
+  counterLabel: { color: colors.text, fontSize: 18, fontFamily: fonts.bold },
+  counterSub: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 13, marginTop: 2, lineHeight: 18 },
 
-  question: { color: colors.text, fontSize: 17, fontWeight: '700' },
+  question: { color: colors.text, fontSize: 17, fontFamily: fonts.bold },
   thermo: { flexDirection: 'row', gap: 4 },
   thermoCell: {
     flex: 1,
@@ -363,18 +349,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.background,
   },
-  thermoText: { color: colors.text, fontWeight: '700', fontSize: 15 },
+  thermoText: { color: colors.text, fontFamily: fonts.bold, fontSize: 15 },
   thermoLegend: { flexDirection: 'row', justifyContent: 'space-between', marginTop: -4 },
-  legendText: { color: colors.textMuted, fontSize: 12 },
+  legendText: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 12 },
 
   input: {
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radius.md,
-    backgroundColor: colors.background,
+    backgroundColor: colors.sunken,
     color: colors.text,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm + 4,
+    fontFamily: fonts.regular,
     fontSize: 15,
   },
 
@@ -385,12 +372,12 @@ const styles = StyleSheet.create({
     gap: spacing.sm + 2,
     backgroundColor: colors.background,
   },
-  recHeadline: { fontSize: 20, fontWeight: '800' },
-  recValidation: { color: colors.text, fontSize: 15, lineHeight: 22 },
+  recHeadline: { fontSize: 20, fontFamily: fonts.extrabold },
+  recValidation: { fontFamily: fonts.regular, color: colors.text, fontSize: 15, lineHeight: 22 },
   recSteps: { gap: spacing.sm },
   recStep: { flexDirection: 'row', gap: spacing.sm },
-  recBullet: { fontWeight: '800', fontSize: 15, width: 18 },
-  recStepText: { flex: 1, color: colors.textMuted, fontSize: 14, lineHeight: 20 },
+  recBullet: { fontFamily: fonts.extrabold, fontSize: 15, width: 18 },
+  recStepText: { fontFamily: fonts.regular, flex: 1, color: colors.textMuted, fontSize: 14, lineHeight: 20 },
 
   phrases: { gap: spacing.sm },
   phrase: {
@@ -399,8 +386,8 @@ const styles = StyleSheet.create({
     padding: spacing.md - 2,
     backgroundColor: colors.background,
   },
-  phraseText: { color: colors.text, fontSize: 15, lineHeight: 21 },
-  warn: { color: colors.release, fontSize: 13 },
+  phraseText: { fontFamily: fonts.regular, color: colors.text, fontSize: 15, lineHeight: 21 },
+  warn: { fontFamily: fonts.regular, color: colors.release, fontSize: 13 },
 
-  footnote: { color: colors.border, fontSize: 12, textAlign: 'center', marginTop: spacing.sm },
+  footnote: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 12, textAlign: 'center', marginTop: spacing.sm },
 });

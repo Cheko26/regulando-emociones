@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { PauseOutcome } from '../../db/database';
-import { colors, radius, spacing, withAlpha } from '../../theme/colors';
+import { colors, fonts, radius, spacing, withAlpha } from '../../theme/colors';
 
 const OPTIONS: ReadonlyArray<{ id: PauseOutcome; label: string; color: string }> = [
   { id: 'bajo_un_poco', label: 'Bajó un poco', color: colors.calm },
@@ -36,8 +36,8 @@ export function PostPauseCheck({ onSelect }: { onSelect: (outcome: PauseOutcome)
 
 const styles = StyleSheet.create({
   wrap: { flex: 1, justifyContent: 'center', gap: spacing.sm },
-  title: { color: colors.text, fontSize: 24, fontWeight: '800', textAlign: 'center' },
-  subtitle: { color: colors.textMuted, fontSize: 15, textAlign: 'center', marginBottom: spacing.md },
+  title: { color: colors.text, fontSize: 24, fontFamily: fonts.extrabold, textAlign: 'center' },
+  subtitle: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 15, textAlign: 'center', marginBottom: spacing.md },
   options: { gap: spacing.sm + 4 },
   option: {
     minHeight: 68,
@@ -46,5 +46,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  optionText: { fontSize: 20, fontWeight: '800' },
+  optionText: { fontSize: 20, fontFamily: fonts.extrabold },
 });

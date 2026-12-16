@@ -10,7 +10,7 @@ import { ReleaseCanvas } from '../src/components/pausa/ReleaseCanvas';
 import { Button, Screen } from '../src/components/ui';
 import { getSettings, isPauseTool, logPause, PauseOutcome, PauseTool } from '../src/db/database';
 import { openWhatsApp } from '../src/logic/whatsapp';
-import { colors, radius, spacing, withAlpha } from '../src/theme/colors';
+import { colors, fonts, radius, spacing, withAlpha } from '../src/theme/colors';
 
 const TABS: ReadonlyArray<{ id: PauseTool; label: string; color: string }> = [
   { id: 'respirar', label: 'Respirar', color: colors.calm },
@@ -234,8 +234,8 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.surface,
   },
-  exitText: { color: colors.text, fontWeight: '700', fontSize: 15 },
-  topNote: { color: colors.textMuted, fontSize: 13 },
+  exitText: { color: colors.text, fontFamily: fonts.bold, fontSize: 15 },
+  topNote: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 13 },
 
   tabs: { flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.md },
   tab: {
@@ -248,12 +248,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.surface,
   },
-  tabText: { color: colors.textMuted, fontWeight: '700', fontSize: 15 },
+  tabText: { color: colors.textMuted, fontFamily: fonts.bold, fontSize: 15 },
   content: { flex: 1, borderTopWidth: 1, paddingTop: spacing.md },
 
   done: { flex: 1, justifyContent: 'center', gap: spacing.sm },
-  doneTitle: { fontSize: 26, fontWeight: '800', textAlign: 'center' },
-  doneBody: { color: colors.text, fontSize: 16, lineHeight: 23, textAlign: 'center' },
-  doneCount: { color: colors.textMuted, fontSize: 14, textAlign: 'center', marginTop: spacing.xs },
+  doneTitle: { fontSize: 26, fontFamily: fonts.extrabold, textAlign: 'center' },
+  doneBody: { fontFamily: fonts.regular, color: colors.text, fontSize: 16, lineHeight: 23, textAlign: 'center' },
+  doneCount: { fontFamily: fonts.regular, color: colors.textMuted, fontSize: 14, textAlign: 'center', marginTop: spacing.xs },
   doneActions: { gap: spacing.sm + 2, marginTop: spacing.lg },
 });

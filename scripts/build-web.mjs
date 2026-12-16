@@ -1,4 +1,4 @@
-// Compila la PWA en dist/.
+// Compila la PWA en dist/ (o en OUT_DIR, relativo al proyecto).
 //   WEB_BASE_URL=regulando-emociones node scripts/build-web.mjs    (GitHub Pages en subcarpeta)
 //   node scripts/build-web.mjs                                      (raíz del dominio)
 import { spawnSync } from 'node:child_process';
@@ -8,7 +8,8 @@ import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DIST = join(ROOT, 'dist');
+const OUT_DIR = (process.env.OUT_DIR ?? 'dist').replace(/\\/g, '/');
+const DIST = join(ROOT, OUT_DIR);
 
 let rawBase = (process.env.WEB_BASE_URL ?? '').trim().replace(/\\/g, '/');
 // Git Bash en Windows convierte "/carpeta" en "C:/Program Files/Git/carpeta": se recupera la ruta original.
@@ -23,7 +24,7 @@ const baseUrl = rawBase && !rawBase.startsWith('/') ? `/${rawBase}` : rawBase;
 const BASE = `${baseUrl}/`;
 
 console.log(`› Compilando web con ruta base "${BASE}"`);
-const result = spawnSync('npx expo export --platform web --output-dir dist --clear', {
+const result = spawnSync(`npx expo export --platform web --output-dir "${OUT_DIR}" --clear`, {
   cwd: ROOT,
   stdio: 'inherit',
   shell: true,
@@ -66,4 +67,4 @@ copyFileSync(join(DIST, 'index.html'), join(DIST, '404.html'));
 // GitHub Pages: sin esto Jekyll ignora la carpeta _expo/.
 writeFileSync(join(DIST, '.nojekyll'), '');
 
-console.log(`› PWA lista en dist/ (versión ${version}, ${precache.length} archivos para uso sin internet)`);
+console.log(`› PWA lista en ${OUT_DIR}/ (versión ${version}, ${precache.length} archivos para uso sin internet)`);
